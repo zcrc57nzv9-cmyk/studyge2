@@ -1,1 +1,50 @@
-
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#59432e">
+  <title>GeoWorld — географический атлас</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="#"><span>✧</span> GeoWorld <small>АТЛАС МИРА</small></a>
+  <nav><button class="nav active" data-view="atlas">Атлас</button><button class="nav" data-view="learn">Обучение</button><button class="nav" data-view="quiz">Викторины</button></nav>
+</header>
+<main>
+  <aside class="sidebar panel">
+    <h2>Географический атлас</h2>
+    <label class="search-label" for="search">Поиск по атласу</label>
+    <div class="searchrow"><input id="search" placeholder="Страна, город, река…"><button id="searchBtn" aria-label="Найти">⌕</button></div>
+    <p id="searchStatus" class="hint">Например: Россия, Амазонка, Гибралтарский пролив.</p>
+    <h3>Тип карты</h3>
+    <div class="layer-list">
+      <button class="layer active" data-layer="standard"><span>🌐</span><span>Политическая<small>Страны, границы, города</small></span></button>
+      <button class="layer" data-layer="physical"><span>⛰</span><span>Физическая<small>Рельеф и высоты</small></span></button>
+      <button class="layer" data-layer="humanitarian"><span>🧭</span><span>Подробная<small>Дороги и населённые пункты</small></span></button>
+    </div>
+    <h3>Слои объектов</h3>
+    <label class="check"><input type="checkbox" id="rivers"> Реки и водные пути</label>
+    <label class="check"><input type="checkbox" id="borders" checked> Границы стран</label>
+    <div class="hint boxhint">Нажми на объект карты, чтобы открыть сведения. Доступность объектов зависит от данных OpenStreetMap и масштаба.</div>
+    <h3>Учебные режимы</h3>
+    <button class="menu-action" data-quiz="country">▧ Страны мира</button>
+    <button class="menu-action" data-quiz="capital">⌂ Столицы</button>
+    <button class="menu-action" data-quiz="flag">⚑ Флаги</button>
+  </aside>
+  <section class="map-panel panel">
+    <div class="map-heading"><div><span class="eyebrow">ИНТЕРАКТИВНЫЙ АТЛАС</span><h1 id="mapTitle">Политическая карта мира</h1></div><button id="worldBtn" class="soft">Весь мир ↗</button></div>
+    <div id="map"></div>
+    <div class="map-footer">Картографические данные © OpenStreetMap contributors · Карта предназначена для обучения</div>
+  </section>
+  <aside class="rightcol">
+    <section class="panel info-panel"><h2>Карточка объекта</h2><div id="details" class="details"><span class="eyebrow">СПРАВОЧНИК</span><h2>Исследуй планету</h2><p>Выбери страну, город или другой объект на карте либо воспользуйся поиском.</p><div class="empty-art">✧</div></div></section>
+    <section class="panel quiz-panel" id="quizPanel"><h2>Проверка знаний</h2><div id="quizContent"><p class="muted">Выбери учебный режим, чтобы начать викторину.</p><button class="gold-btn" id="startDefault">Начать тренировку</button></div></section>
+  </aside>
+</main>
+<footer>GeoWorld · География становится ближе <span>Сделано для любознательных</span></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/app.js"></script>
+</body></html>
